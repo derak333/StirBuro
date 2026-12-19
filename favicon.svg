@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" stroke-linecap="round">
+  <defs>
+    <clipPath id="brand-clip">
+      <rect width="32" height="32" rx="7"/>
+    </clipPath>
+    <clipPath id="drum-clip">
+      <circle cx="9.5" cy="25.5" r="8.2"/>
+    </clipPath>
+  </defs>
+  <rect width="32" height="32" rx="7" fill="#111315"/>
+  <g clip-path="url(#brand-clip)" stroke="#FFFFFF">
+    <path d="M-2 7H21.5A3 3 0 0 1 24.5 10V34" stroke-width="2.4"/>
+    <line x1="-2" y1="13" x2="24.5" y2="13" stroke-width="2"/>
+    <path d="M0 27.5Q5.5 23.8 10 26.8T20 26.5V36H0Z" fill="#FFFFFF" stroke="none" clip-path="url(#drum-clip)"/>
+    <circle cx="9.5" cy="25.5" r="8.5" stroke-width="2.5"/>
+  </g>
+</svg>
