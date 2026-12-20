@@ -743,6 +743,32 @@
     statusEl.classList.toggle("is-offline", !isOnline);
   }
 
+  // 7. Cookie banner (shown only when localStorage flag is absent)
+  const cookieBanner = document.getElementById("cookie-banner");
+  const cookieAcceptBtn = document.getElementById("cookie-accept");
+  if (cookieBanner && cookieAcceptBtn) {
+    const COOKIE_KEY = "stirburo_cookie_ok";
+    let accepted = false;
+    try {
+      accepted = window.localStorage.getItem(COOKIE_KEY) === "1";
+    } catch (_) {
+      accepted = false;
+    }
+
+    if (!accepted) {
+      cookieBanner.classList.add("is-visible");
+    }
+
+    cookieAcceptBtn.addEventListener("click", () => {
+      try {
+        window.localStorage.setItem(COOKIE_KEY, "1");
+      } catch (_) {
+        // ignore storage errors in restricted browsing modes
+      }
+      cookieBanner.classList.remove("is-visible");
+    });
+  }
+
   applyConfig();
   renderDiagnostics();
   updateWorkStatus();
